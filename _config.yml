@@ -1,0 +1,12 @@
+title: Arogya Bharati – Madhyabanga Prant
+markdown: kramdown
+permalink: pretty
+collections:
+  articles:
+    output: false
+  gallery:
+    output: false
+  videos:
+    output: false
+  events:
+    output: false

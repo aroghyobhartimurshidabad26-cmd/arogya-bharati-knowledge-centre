@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /index.html
+---
 <!doctype html>
 <html lang="bn">
 <head>
@@ -23,11 +27,21 @@ footer{background:#103d2a;color:#dce9df;padding:26px 0;font-size:13px}.foot{disp
 [lang="en"]{display:none}body.en [lang="bn"]{display:none}body.en [lang="en"]{display:initial}
 @media(max-width:850px){.navlinks{display:none}.hero-grid,.introgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero-art{min-height:250px}}
 @media(max-width:560px){.grid,.pillars,.gallery{grid-template-columns:1fr}.hero{padding:50px 0}.hero p{font-size:16px}section{padding:52px 0}.nav{height:68px}}
+
+.cms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cms-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #173e2810}
+.cms-card img{width:100%;height:220px;object-fit:cover;display:block;background:#edf5ed}
+.cms-card .cms-body{padding:18px}.cms-card h3{color:var(--forest);margin:0 0 8px}.cms-card p{color:var(--muted);font-size:14px;margin:0 0 10px}.cms-card a{color:var(--leaf);font-weight:800}
+.cms-meta{font-size:12px;color:#9b7028;font-weight:800;margin-bottom:7px}.cms-video{width:100%;aspect-ratio:16/9;background:#07182a;border:0;display:block}
+.cms-empty{padding:20px;border:1px dashed #b7cdbb;border-radius:16px;color:var(--muted);text-align:center}
+@media(max-width:850px){.cms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cms-grid{grid-template-columns:1fr}.cms-card img{height:210px}}
+
 </style></head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="logo" src="arogya-bharati-logo.png" alt="Arogya Bharati logo"><span>আরোগ্য ভারতী<small>মধ্যবঙ্গ প্রান্ত · KNOWLEDGE CENTRE</small></span></a>
-<nav class="navlinks"><a href="#about">পরিচিতি</a><a href="#goodhabits">ভালো অভ্যাস</a><a href="#plants">বনৌষধি</a><a href="#yoga">যোগ</a><a href="#firstaid">প্রাথমিক চিকিৎসা</a><a href="#training">প্রশিক্ষণ</a></nav>
+<nav class="navlinks"><a href="#about">পরিচিতি</a><a href="#goodhabits">ভালো অভ্যাস</a><a href="#plants">বনৌষধি</a><a href="#yoga">যোগ</a><a href="#firstaid">প্রাথমিক চিকিৎসা</a><a href="#training">প্রশিক্ষণ</a><a href="#cms-gallery">গ্যালারি</a><a href="#cms-articles">নিবন্ধ</a><a href="#cms-videos">ভিডিও</a></nav>
 <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
 </div></header>
 <main>
@@ -116,6 +130,23 @@ footer{background:#103d2a;color:#dce9df;padding:26px 0;font-size:13px}.foot{disp
 <section id="contact"><div class="wrap"><div class="section-title"><h2><span lang="bn">যোগাযোগ ও অংশগ্রহণ</span><span lang="en">Connect & Participate</span></h2><p lang="bn">প্রান্ত ও জেলা-স্তরের যোগাযোগ, সদস্যপদ ও প্রশিক্ষণ নিবন্ধনের তথ্য পরে যুক্ত হবে।</p><p lang="en">Prant and district contacts, membership and training registration details will be added.</p></div>
 <div class="grid"><div class="card"><h3><span lang="bn">জেলা সমন্বয়</span><span lang="en">District Network</span></h3><p lang="bn">মধ্যবঙ্গ প্রান্তের অন্তর্ভুক্ত জেলার চূড়ান্ত তালিকা নিশ্চিত হলে এখানে প্রকাশ করা হবে।</p><p lang="en">The confirmed district list will be published here.</p></div><div class="card"><h3><span lang="bn">যোগাযোগের ঠিকানা</span><span lang="en">Contact Details</span></h3><p>Office address, phone and email — to be added after confirmation.</p></div><div class="card"><h3><span lang="bn">সামাজিক মাধ্যম</span><span lang="en">Social Media</span></h3><p>Facebook · YouTube · Registration form — links to be added.</p></div></div>
 </div></section>
+
+<section class="soft" id="cms-gallery"><div class="wrap"><div class="section-title"><h2><span lang="bn">ছবির গ্যালারি</span><span lang="en">Photo Gallery</span></h2><p lang="bn">প্রশিক্ষণ, স্বাস্থ্য শিবির ও সামাজিক কার্যক্রমের ছবি।</p><p lang="en">Photos from training, health camps and community activities.</p></div>
+<div class="cms-grid">{% assign gallery_items = site.gallery | sort: 'date' | reverse %}{% for item in gallery_items %}<article class="cms-card">{% if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item.title_en | escape }}" loading="lazy">{% endif %}<div class="cms-body"><div class="cms-meta">{{ item.date | date: "%d %B %Y" }}</div><h3><span lang="bn">{{ item.title_bn }}</span><span lang="en">{{ item.title_en }}</span></h3><p><span lang="bn">{{ item.caption_bn }}</span><span lang="en">{{ item.caption_en }}</span></p></div></article>{% endfor %}</div>
+{% unless site.gallery.size > 0 %}<div class="cms-empty"><span lang="bn">নতুন ছবি যোগ হলে এখানে দেখা যাবে।</span><span lang="en">New photos will appear here when published.</span></div>{% endunless %}</div></section>
+
+<section id="cms-articles"><div class="wrap"><div class="section-title"><h2><span lang="bn">নতুন স্বাস্থ্যবিষয়ক লেখা</span><span lang="en">Latest Health Articles</span></h2><p lang="bn">স্বাস্থ্যশিক্ষা ও সচেতনতামূলক নিবন্ধ।</p><p lang="en">Health education and awareness articles.</p></div>
+<div class="cms-grid">{% assign article_items = site.articles | sort: 'date' | reverse %}{% for item in article_items %}<article class="cms-card">{% if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item.title_en | escape }}" loading="lazy">{% endif %}<div class="cms-body"><div class="cms-meta">{{ item.category }} · {{ item.date | date: "%d %B %Y" }}</div><h3><span lang="bn">{{ item.title_bn }}</span><span lang="en">{{ item.title_en }}</span></h3><p><span lang="bn">{{ item.summary_bn }}</span><span lang="en">{{ item.summary_en }}</span></p><div lang="bn">{{ item.body_bn | markdownify }}</div><div lang="en">{{ item.body_en | markdownify }}</div>{% if item.link %}<a href="{{ item.link }}" target="_blank" rel="noopener"><span lang="bn">আরও পড়ুন ↗</span><span lang="en">Read more ↗</span></a>{% endif %}</div></article>{% endfor %}</div>
+{% unless site.articles.size > 0 %}<div class="cms-empty"><span lang="bn">নতুন নিবন্ধ এখানে প্রকাশিত হবে।</span><span lang="en">New articles will appear here.</span></div>{% endunless %}</div></section>
+
+<section class="soft" id="cms-videos"><div class="wrap"><div class="section-title"><h2><span lang="bn">ভিডিও লাইব্রেরি</span><span lang="en">Video Library</span></h2><p lang="bn">প্রশিক্ষণ ও স্বাস্থ্য সচেতনতামূলক ভিডিও।</p><p lang="en">Training and health-awareness videos.</p></div>
+<div class="cms-grid">{% assign video_items = site.videos | sort: 'date' | reverse %}{% for item in video_items %}<article class="cms-card">{% if item.youtube_embed %}<iframe class="cms-video" src="{{ item.youtube_embed }}" title="{{ item.title_en | escape }}" loading="lazy" allowfullscreen></iframe>{% elsif item.video_file %}<video class="cms-video" controls preload="metadata"><source src="{{ item.video_file | relative_url }}" type="video/mp4"></video>{% elsif item.video_url %}<a href="{{ item.video_url }}" target="_blank" rel="noopener"><div class="placeholder">▶ <span lang="bn">ভিডিও দেখুন</span><span lang="en">Watch video</span></div></a>{% endif %}<div class="cms-body"><div class="cms-meta">{{ item.date | date: "%d %B %Y" }}</div><h3><span lang="bn">{{ item.title_bn }}</span><span lang="en">{{ item.title_en }}</span></h3><p><span lang="bn">{{ item.description_bn }}</span><span lang="en">{{ item.description_en }}</span></p></div></article>{% endfor %}</div>
+{% unless site.videos.size > 0 %}<div class="cms-empty"><span lang="bn">নতুন ভিডিও এখানে যুক্ত হবে।</span><span lang="en">New videos will appear here.</span></div>{% endunless %}</div></section>
+
+<section id="cms-events"><div class="wrap"><div class="section-title"><h2><span lang="bn">কার্যক্রম ও অনুষ্ঠান</span><span lang="en">Programmes & Events</span></h2><p lang="bn">আরোগ্য ভারতীর জেলা ও প্রান্ত-স্তরের কার্যক্রম।</p><p lang="en">District and regional activities of Arogya Bharati.</p></div>
+<div class="cms-grid">{% assign event_items = site.events | sort: 'date' | reverse %}{% for item in event_items %}<article class="cms-card">{% if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item.title_en | escape }}" loading="lazy">{% endif %}<div class="cms-body"><div class="cms-meta">{{ item.date | date: "%d %B %Y" }}{% if item.location %} · {{ item.location }}{% endif %}</div><h3><span lang="bn">{{ item.title_bn }}</span><span lang="en">{{ item.title_en }}</span></h3><p><span lang="bn">{{ item.description_bn }}</span><span lang="en">{{ item.description_en }}</span></p></div></article>{% endfor %}</div>
+{% unless site.events.size > 0 %}<div class="cms-empty"><span lang="bn">নতুন কার্যক্রম এখানে প্রকাশিত হবে।</span><span lang="en">New programmes will appear here.</span></div>{% endunless %}</div></section>
+
 </main><footer><div class="wrap foot"><span>© Arogya Bharati – Madhyabanga Prant</span><span><span lang="bn">সুস্থতার পথে, সেবার সঙ্গে।</span><span lang="en">Towards wellness, through service.</span></span></div></footer>
 <script>function toggleLang(){document.body.classList.toggle('en');let e=document.body.classList.contains('en');document.documentElement.lang=e?'en':'bn';document.getElementById('langBtn').textContent=e?'বাংলা':'English';}</script>
 </body></html>

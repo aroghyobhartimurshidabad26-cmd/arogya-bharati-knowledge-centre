@@ -1,0 +1,130 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Health Articles
+    type: collection
+    path: _articles
+    fields:
+      - name: title_bn
+        label: Bengali title
+        type: string
+        required: true
+      - name: title_en
+        label: English title
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+      - name: category
+        label: Category
+        type: string
+      - name: image
+        label: Cover image
+        type: image
+      - name: summary_bn
+        label: Bengali summary
+        type: text
+      - name: summary_en
+        label: English summary
+        type: text
+      - name: link
+        label: Full article URL (optional)
+        type: string
+      - name: body_bn
+        label: Bengali article text
+        type: rich-text
+      - name: body_en
+        label: English article text
+        type: rich-text
+
+  - name: gallery
+    label: Photo Gallery
+    type: collection
+    path: _gallery
+    fields:
+      - name: title_bn
+        label: Bengali title
+        type: string
+        required: true
+      - name: title_en
+        label: English title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: image
+        label: Photograph
+        type: image
+        required: true
+      - name: caption_bn
+        label: Bengali caption
+        type: text
+      - name: caption_en
+        label: English caption
+        type: text
+
+  - name: videos
+    label: Video Library
+    type: collection
+    path: _videos
+    fields:
+      - name: title_bn
+        label: Bengali title
+        type: string
+        required: true
+      - name: title_en
+        label: English title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: description_bn
+        label: Bengali description
+        type: text
+      - name: description_en
+        label: English description
+        type: text
+      - name: youtube_embed
+        label: YouTube embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID)
+        type: string
+      - name: video_url
+        label: External video URL (optional)
+        type: string
+      - name: video_file
+        label: MP4 file (small files only)
+        type: file
+
+  - name: events
+    label: Programmes and Events
+    type: collection
+    path: _events
+    fields:
+      - name: title_bn
+        label: Bengali title
+        type: string
+        required: true
+      - name: title_en
+        label: English title
+        type: string
+        required: true
+      - name: date
+        label: Event date
+        type: date
+      - name: location
+        label: Venue / District
+        type: string
+      - name: image
+        label: Event photograph
+        type: image
+      - name: description_bn
+        label: Bengali description
+        type: text
+      - name: description_en
+        label: English description
+        type: text
